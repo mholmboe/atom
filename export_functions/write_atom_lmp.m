@@ -30,6 +30,7 @@ ANGLE_WAT=109.47;           % Angle value for the rigid OPC3
 kbH=441050 /(2*4.184*10^2); % Gromacs Energy [kJ/mol] and distance [nm] to Lammps real units [kcal/mol] and [Å]  / 2 / 4.184 / 100.
 kbM=0 /(2*4.184*10^2);      % Gromacs Energy [kJ/mol] and distance [nm] to Lammps real units [kcal/mol] and [Å]  / 2 / 4.184 / 100.
 KANGLEH=125.52 /2/4.184;    % Gromacs [kJ/mol] to Lammps real units [kcal/mol]  / 2 / 4.184. Note the factor of 2. From Pouvrea, Greathouse, Cygan, and Andrey G. Kalinichev 2017
+KANGLEMG=50.208 /2/4.184;   % Mg-O-H, overrides KANGLEH for the ind_Mgo types, matching the .itp/.top writers. Same 2017 reference
 KANGLE=500.00 /2/4.184;     % Gromacs [kJ/mol] to Lammps real units [kcal/mol]  / 2 / 4.184. Note the factor of 2
 angleH=110;                 % From Pouvrea, Greathouse, Cygan, and Andrey G. Kalinichev 2017
 precision=7;                % num2str(X,precision)
@@ -382,6 +383,7 @@ if nAngles>0
     selected_Angle_index=Angle_index2(idxa1,1:3);
     [H_row,H_col]=ind2sub(size(selected_Angle_index),find(ismember(selected_Angle_index,ind_H)));
     [Hw_row,Hw_col]=ind2sub(size(selected_Angle_index),find(ismember(selected_Angle_index,ind_Hw)));
+    [Mg_row,Mg_col]=ind2sub(size(selected_Angle_index),find(ismember(selected_Angle_index,ind_Mgo)));
     % Angle_index(H_row,1:4)
 
     angle_coeffs=[1:length(idxa1)]';
@@ -393,6 +395,7 @@ if nAngles>0
     angle_ka(:)=KANGLE;
 
     angle_ka(H_row)=KANGLEH;
+    angle_ka(intersect(H_row,Mg_row))=KANGLEMG; % Mg-O-H
     angle_deg(H_row)=angleH;
 
     angle_ka(Hw_row)=KANGLE_WAT;

@@ -39,6 +39,7 @@ ANGLE_WAT=109.47;           % Angle value for the rigid OPC3
 kbH=441050 /(2*4.184*10^2); % Gromacs Energy [kJ/mol] and distance [nm] to Lammps real units [kcal/mol] and [Å]  / 2 / 4.184 / 100.
 kbM=0 /(2*4.184*10^2);      % Gromacs Energy [kJ/mol] and distance [nm] to Lammps real units [kcal/mol] and [Å]  / 2 / 4.184 / 100.
 KANGLEH=125.52 /2/4.184;    % Gromacs [kJ/mol] to Lammps real units [kcal/mol]  / 2 / 4.184. Note the factor of 2. From Pouvrea, Greathouse, Cygan, and Andrey G. Kalinichev 2017
+KANGLEMG=50.208 /2/4.184;   % Mg-O-H, overrides KANGLEH for the ind_Mgo types, matching the .itp/.top writers. Same 2017 reference
 KANGLE=500.00 /2/4.184;     % Gromacs [kJ/mol] to Lammps real units [kcal/mol]  / 2 / 4.184. Note the factor of 2
 angleH=110;                 % From Pouvrea, Greathouse, Cygan, and Andrey G. Kalinichev 2017
 precision = 7;              % num2str(X,precision)
@@ -397,11 +398,16 @@ if nAngles>0
             sample_atoms = Angle_index(ft_indices, 1:3);
             has_Hw = any(ismember(sample_atoms(:), ind_Hw));
             has_H = any(ismember(sample_atoms(:), ind_H));
+            has_Mgo = any(ismember(sample_atoms(:), ind_Mgo));
             if has_Hw
                 final_angle_ka(ft) = KANGLE_WAT;
                 final_angle_deg(ft) = ANGLE_WAT;
             elseif has_H
-                final_angle_ka(ft) = KANGLEH;
+                if has_Mgo
+                    final_angle_ka(ft) = KANGLEMG; % Mg-O-H
+                else
+                    final_angle_ka(ft) = KANGLEH;
+                end
                 final_angle_deg(ft) = angleH;
             end
         end

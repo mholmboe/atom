@@ -184,15 +184,21 @@ while count_a <= length(Angle_index) %nAngles;
         ktheta=500;
 
         if sum(ismember(Angle_index(count_a,1:3),ind_H))==1
-            if sum(ismember(Angle_index(count_a,1:3),ind_Mgo))>0 % Pouvreau,? Jeffery A. Greathouse,? Randall T. Cygan,? and Andrey G. Kalinichev 2017
+            % M-O-H angles. The published form is E=k*(theta-theta0)^2 with
+            % k=6 kcal/mol/rad^2 for Mg and 15 for Al, Si, Fe and Ca, whereas
+            % Gromacs uses V=1/2*k*(theta-theta0)^2, so k is given below as
+            % k*4.184*2, i.e. 50.208 and 125.52 kJ/mol/rad^2. theta0=110 throughout.
+            % Mg: Pouvreau, Greathouse, Cygan and Kalinichev 2017.
+            % Al, Si, Fe and Ca: the same authors, 2017 and 2019.
+            if sum(ismember(Angle_index(count_a,1:3),ind_Mgo))>0 % Mgo and Mgh, see ind_Mgo
                 adeg=110;
-                ktheta=50.208;
-            elseif sum(ismember(Angle_index(count_a,1:3),ind_Al))>0 % Pouvreau,? Jeffery A. Greathouse,? Randall T. Cygan,? and Andrey G. Kalinichev 2017
-                adeg=110; %
-                ktheta=125.52; %
-            else % Maxime Pouvreau, et al., 2019, before orig Clayff, 2004
-                adeg=110; %
-                ktheta=125.52; % 251.04; % since 15*4.184*2;% earlier 96.232*10; %
+                ktheta=50.208; % 6 kcal/mol/rad^2
+            elseif sum(ismember(Angle_index(count_a,1:3),ind_Al))>0
+                adeg=110;
+                ktheta=125.52; % 15 kcal/mol/rad^2
+            else
+                adeg=110;
+                ktheta=125.52; % 15 kcal/mol/rad^2, earlier 251.04 and 96.232*10
             end
             if strncmpi(ffname,'interface',5)
                 adeg=126.00;
