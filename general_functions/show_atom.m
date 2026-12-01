@@ -281,7 +281,7 @@ else
 
         bond_radii=0.05;
         if strncmpi(style,'labels',5)
-            text(XYZ_data(:,1)-.2,XYZ_data(:,2)-.2,XYZ_data(:,3)+.1,[atom.type],'FontSize',12);
+            text(XYZ_data(:,1)-.3,XYZ_data(:,2)-.3,XYZ_data(:,3)+.5,[atom.type],'FontSize',16);
         elseif strncmpi(style,'charge',5)
             try
                 text(XYZ_data(:,1)-.4,XYZ_data(:,2)-.4,XYZ_data(:,3)+.1,strsplit(num2str([atom.charge])),'FontSize',16);

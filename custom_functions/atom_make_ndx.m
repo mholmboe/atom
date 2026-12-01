@@ -53,6 +53,8 @@ ind=find(ind==1);
 % indOhmg=find(ismember([atom.type],'Oh'));
 % ind=sort([indMg indOhmg indOhmg+4]);
 
+Ohi=atom(strcmp([atom.type],'Ob')&[atom.z]<5)
+Olo=atom(strcmp([atom.type],'Ob')&[atom.z]>140)
 
 % Format the ind vector to have 15 entries per row
 ext_ind=zeros(1,15*ceil(length(ind)/15));
@@ -75,5 +77,7 @@ for i = 1:size(ext_ind,1)
 end
 fprintf(fid, '\r\n');
 fclose(fid);
+
+assignin("caller","ind",ind);
 
 end
