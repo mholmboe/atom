@@ -132,7 +132,7 @@ for push=1:1
     shift=Max_row*step;
     Distance_symm=Distance-d001/2+3/2*step;
     
-    Total_density=zeros(ceil(d001/step),1);
+    Total_density=zeros(floor(d001/step),1);
     Total_density_disc=zeros(ceil(d001/step),1);
     G_cos=zeros(size(twotheta,1),1);
     G_sin=zeros(size(twotheta,1),1);
@@ -169,7 +169,7 @@ for push=1:1
         Element = Wrap_Coord_func(Element, L);
         Element_density = histcounts(Element,Distance)'/norm;
         Element_density = Element_density-floor(Element_density./d001)*d001;
-        Element_density = Element_density(1:ceil(d001/step),1);
+        Element_density = Element_density(1:floor(d001/step),1);
         Element_density = smooth((Element_density+flipud(Element_density))/2,11);
         
         DW=0;

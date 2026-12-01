@@ -93,16 +93,12 @@ else
 end
 
 %% Set the occupancy of all sites
-if size(atom,2)<1000
-    if ~isfield(atom,'occupancy')
-        try
-            atom = occupancy_atom(atom,Box_dim);
-        catch
-            [atom.occupancy]=deal(1);
-        end
+if ~isfield(atom,'occupancy')
+    try
+        atom = occupancy_atom(atom,Box_dim);
+    catch
+        [atom.occupancy]=deal(1);
     end
-else
-    [atom.occupancy]=deal(1);
 end
 occupancy=[atom.occupancy]';
 
