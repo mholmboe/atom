@@ -204,20 +204,41 @@ fprintf(fid, '[ bonds ] \n');
 fprintf(fid, '%s\n','; i    j    type');
 
 count_b = 1;
+n_default_bonds=0; % Bonds written without parameters, see the comment below
 bondtype=1; % Gromacs bond type. 1 means harmonic bond, k(r-ro)^2, see manual.
 % explicit_bonds = 0;
 while count_b <= size(Bond_index,1)
     if explicit_bonds == 1
+        fftype_i=strtrim(char([atom(Bond_index(count_b,1)).fftype]));
+        fftype_j=strtrim(char([atom(Bond_index(count_b,2)).fftype]));
+        bond_pair=sort({fftype_i fftype_j});
+        % Bond parameters as listed in the [ bondtypes ] section of
+        % min.ff/ffbonded.itp. Pairs that are not listed there have no stretch
+        % term in minff, and are written below without any parameters so that
+        % Gromacs takes b0 and kb from the [ bondtypes ] defaults. An explicit
+        % kb=0, which is what this writer used to print, instead overrides
+        % those defaults and silently removes the stretch term of the
+        % Alo-Oalh, Alo-Oalhh and Sit-Osih bonds.
+        r=[]; kb=[];
         if sum(ismember(Bond_index(count_b,1:2),ind_H))>0
             r=0.09572; % 0.09789;
             kb=441050; % 463700;
-        else
-            r=Bond_index(count_b,3)/10;
-            kb=0;
+        elseif isequal(bond_pair,{'Alo' 'Oalh'})||isequal(bond_pair,{'Alo' 'Oalhh'})
+            r=0.195;
+            kb=251040; % Al(oct) to edge hydroxyl O
+        elseif isequal(bond_pair,{'Osih' 'Sit'})
+            r=0.160;
+            kb=251040; % silanol Si-O
         end
         % Normal
-        Bond_order(count_b,:)= {Bond_index(count_b,1), Bond_index(count_b,2), bondtype, r, kb, ';',strtrim(char([atom(Bond_index(count_b,1)).fftype])), strtrim(char([atom(Bond_index(count_b,2)).fftype]))};
-        fprintf(fid, '%-5i\t%-5i\t%-5i\t%-8.4f\t%-8.4f\t%s\t%s-%s\n', Bond_order{count_b,:});
+        if isempty(kb)
+            n_default_bonds=n_default_bonds+1;
+            Bond_order(count_b,:)= {Bond_index(count_b,1), Bond_index(count_b,2), bondtype, Bond_index(count_b,3)/10, NaN, ';', fftype_i, fftype_j};
+            fprintf(fid, '%-5i\t%-5i\t%-5i\t%s\t%-8.4f\t%s-%s\n', Bond_index(count_b,1), Bond_index(count_b,2), bondtype, ';', Bond_index(count_b,3)/10, fftype_i, fftype_j);
+        else
+            Bond_order(count_b,:)= {Bond_index(count_b,1), Bond_index(count_b,2), bondtype, r, kb, ';', fftype_i, fftype_j};
+            fprintf(fid, '%-5i\t%-5i\t%-5i\t%-8.4f\t%-8.4f\t%s\t%s-%s\n', Bond_order{count_b,:});
+        end
 
         % Custom
         %                 Bond_order(count_b,:)= {Bond_index(count_b,1), Bond_index(count_b,2), 10, r*.95, r*1.05, r*1.05+.01 , kb, ';',strtrim(char([atom(Bond_index(count_b,1)).type])), strtrim(char([atom(Bond_index(count_b,2)).type]))};
@@ -239,6 +260,11 @@ try
     end
 catch
     disp('Found no bonds')
+end
+
+if n_default_bonds > 0
+    fprintf('%i bonds have no minff bondtype and were written without parameters,\n',n_default_bonds);
+    disp('so Gromacs will take b0 and kb from the [ bondtypes ] section of min.ff')
 end
 
 fprintf(fid, '\n');
