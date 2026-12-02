@@ -5,6 +5,11 @@
 % * between lines ~50-120 for each specific forcefield, determines if the
 % * bond and angle terms are added to the .itp file.
 % *
+% * Only the O-H bonds are written by default. The three edge metal-O bonds
+% * that min.ff/ffbonded.itp parameterizes, Alo-Oalh, Alo-Oalhh and
+% * Sit-Osih, are added by passing the option 'MO_bonds',1. Note that a bond
+% * also excludes that nonbonded metal-O pair when nrexcl=1.
+% *
 % * In the examples below, the first cutoff (1.25) represents max bond
 % * distance to any H. The second cutoff (2.45) represents the max bond
 % * distance between any non-H atomtypes, like Si-O.
@@ -20,6 +25,7 @@
 %% Examples
 % # write_minff_itp(atom,Box_dim,filename) % Basic input arguments
 % # write_minff_itp(atom,Box_dim,filename,1.25,2.45,'minff','opc3') % To set cut off limits for H-bonds and all angles.
+% # write_minff_itp(atom,Box_dim,filename,'MO_bonds',1) % To also write the edge metal-O bonds
 
 %% See also
 % # <bond_angle_atom.html bond_angle_atom>
@@ -41,7 +47,27 @@ else
     filename = strcat(filename,'.itp');
 end
 
-if nargin > 3
+%% Optional metal-O bonds
+% minff holds a mineral together with nonbonded interactions, and only three
+% metal-O bonds have a stretch term in min.ff/ffbonded.itp, all of them on
+% edges: Alo-Oalh, Alo-Oalhh and Sit-Osih. They are left out unless asked
+% for, because adding a bond also makes Gromacs exclude that nonbonded
+% metal-O pair when nrexcl=1, which changes the structure, not only its
+% stiffness. Only the O-H bonds are written by default.
+MO_bonds=0;
+MO_ind=find(strcmpi(varargin,'MO_bonds'));
+if numel(MO_ind)>0
+    if numel(varargin)>MO_ind(1)
+        MO_bonds=varargin{MO_ind(1)+1};
+        varargin(MO_ind(1):MO_ind(1)+1)=[];
+    else
+        MO_bonds=1; % 'MO_bonds' given as a flag, without a value
+        varargin(MO_ind(1))=[];
+    end
+end
+nargin_opt=3+numel(varargin); % nargin with the MO_bonds option taken out
+
+if nargin_opt > 3
     maxrshort=varargin{1}
     maxrlong=varargin{2}
 else
@@ -49,9 +75,9 @@ else
     maxrlong=2.45;
 end
 
-if nargin>5
+if nargin_opt>5
     ffname=varargin{3}
-    if nargin>6
+    if nargin_opt>6
         watermodel=varargin{4}
     else
         disp('Unknown watermodel, will try OPC3')
@@ -115,9 +141,14 @@ atom = bond_angle_atom(atom,Box_dim,maxrshort,maxrlong);
 %     Bond_index=Bond_index(H_row,:);
 %     nBonds=size(Bond_index,1);
 
-%     %% To only keep edge bonds (and all O-H), uncomment the next four lines
-disp('Keeping only bonds with H or edge-O ')
-[h_row,h_col]=ind2sub(size(Bond_index),find(ismember(Bond_index,ind_Edge)));
+%     %% Keep the O-H bonds, and the edge metal-O bonds only if asked for
+if MO_bonds == 1
+    disp('Keeping bonds with H or edge-O, i.e. including the minff metal-O bonds')
+    [h_row,h_col]=ind2sub(size(Bond_index),find(ismember(Bond_index,ind_Edge)));
+else
+    disp('Keeping only bonds with H. Pass ''MO_bonds'',1 to add the minff metal-O bonds')
+    [h_row,h_col]=ind2sub(size(Bond_index),find(ismember(Bond_index,ind_H)));
+end
 Bond_index=Bond_index(h_row,:);
 
 %% To only keep bonds between Osih - H, uncomment the next four lines
