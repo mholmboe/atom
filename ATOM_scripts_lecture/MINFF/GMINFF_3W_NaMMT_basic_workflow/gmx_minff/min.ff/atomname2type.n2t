@@ -20,7 +20,7 @@
 ; IMPORTANT: where two entries share the same element, coordination number and
 ; neighbour elements, x2top takes the FIRST one and the rest are unreachable.
 ; In this merged file that affects: He (shadowed by H), Feo3 (shadowed by Feo2), Fet3 
-; (shadowed by Fet2), Fee2 (by Fee3), Mgo (by Mgh), and several Ob/Obt/Oh/Op variants. 
+; (shadowed by Fet2), Fee2 (by Fee3), and several Ob/Obt/Oh/Op variants. 
 ; For a specific mineral, comment out the entries that do not apply, or pass a
 ; mineral-specific file with "gmx x2top -n2t mymineral.n2t".
 ;
