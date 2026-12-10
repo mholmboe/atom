@@ -57,6 +57,12 @@ H       Ohmg    Mgo     1       110.0   50.208  ; Mg-Ohmg-H
 H       Ohmg    Alo     1       110.0   125.52  ; Al-Ohmg-H
 H       Oalh    Alo     1       110.0   125.52  ; Al-Oalh-H (edge)
 H       Oalhh   Alo     1       110.0   125.52  ; Al-Oalhh-H (edge dihydroxyl)
+; Edge Al-OH2 (aquo) water-like bend. The published k is 45.7696 kcal/mol/rad^2
+;  for the SPC/SPC-E water bend in Table S2 of the 2021 Cygan review cited above;
+;  2 x 4.184 x 45.7696 = 383.000 kJ/mol/rad^2 in the GROMACS convention. Oalhh
+;  also carries the OPC3 water oxygen charge in ffnonbonded.itp, consistent with
+;  treating the edge Al-OH2 group as a water molecule coordinated to Al.
+H       Oalhh   H       1       109.47  383.000 ; H-Oalhh-H (edge Al-OH2)
 H       Osih    Sit     1       110.0   125.52  ; Si-Osih-H (silanol)
-; (No generic H-O-H water angle here: water carries its own angle/settle in its
+; (No generic H-OW-H water angle here: water carries its own angle/settle in its
 ;  model .itp — opc3.itp/spc.itp — using suffixed types like OW_opc3/HW_spc.)
