@@ -157,7 +157,6 @@ ind_Ow=strncmpi([atom.type],'Ow',2);
 [atom(ind_Ow).charge]=deal(-0.89517);
 
 % atom = composition_atom(atom);
-
 disp('Total charge')
 Total_charge=sum([atom.charge])
 if round2dec(Total_charge)~=sum(Total_charge)

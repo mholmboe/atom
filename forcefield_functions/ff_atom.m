@@ -198,7 +198,7 @@ if numel(All_Neighbours)>0
                     % % else
                     % %     [atom(ind(j)).fftype]=strcat(All_Neighbours(i,1),All_Neighbours(i,3));
                     if strncmp(All_Neighbours{i,1},'H',1)
-                        [atom(ind(j)).fftype]=strcat(All_Neighbours(i,1),All_Neighbours{i,3})
+                        [atom(ind(j)).fftype]=strcat(All_Neighbours(i,1),All_Neighbours{i,3});
                     elseif length(All_Neighbours{i,3})==1
                         [atom(ind(j)).fftype]=strcat(All_Neighbours(i,1),All_Neighbours{i,3});
                     elseif length(All_Neighbours{i,3})==2
