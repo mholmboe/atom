@@ -375,7 +375,7 @@ if isfield(atom,'charge')
 else
     total_charge=0;
 end
-output{end+1} = sprintf('Total charge: %.7f', total_charge);
+output{end+1} = sprintf('Total charge: %.6f', total_charge);
 
 if abs(round(total_charge) - total_charge) > 1e-10
     output{end+1} = 'Warning: Non-integer total charge. Adjusting to nearest integer.';
@@ -389,7 +389,7 @@ if abs(round(total_charge) - total_charge) > 1e-10
         end
     end
 
-    output{end+1} = sprintf('Final total charge: %.7f (target was %d)', sum_charges, target_charge);
+    output{end+1} = sprintf('Final total charge: %.6f (target was %d)', sum_charges, target_charge);
 end
 
 output{end+1} = '';
