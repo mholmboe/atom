@@ -393,6 +393,7 @@ if abs(round(total_charge) - total_charge) > 1e-10
 end
 
 output{end+1} = '';
+output{end+1} = '';
 output{end+1} = 'Unique Atom Types and Their Coordination Environment';
 output{end+1} = repmat('-', 1, 80);
 output{end+1} = sprintf('%-10s %-6s %-20s %15s', 'Type', 'Count', 'Neighbors', 'Charge');
@@ -435,7 +436,7 @@ for i = 1:length(sorted_keys)
 
         % If there's only one unique charge, display it as before
         if length(unique_charges) == 1
-            charge_str = sprintf('%.5f', unique_charges(1));
+            charge_str = sprintf('%.6f', unique_charges(1));
         else
             % Otherwise, display all unique charges separated by commas
             charge_str = '';
@@ -444,7 +445,7 @@ for i = 1:length(sorted_keys)
                 if j > 1
                     charge_str = [charge_str, ', '];
                 end
-                charge_str = [charge_str, sprintf('%.5f', sorted_unique_charges(j))];
+                charge_str = [charge_str, sprintf('%.6f', sorted_unique_charges(j))];
             end
         end
 
