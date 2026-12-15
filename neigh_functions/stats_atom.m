@@ -377,19 +377,14 @@ else
 end
 output{end+1} = sprintf('Total charge: %.6f', total_charge);
 
-if abs(round(total_charge) - total_charge) > 1e-10
-    output{end+1} = 'Warning: Non-integer total charge. Adjusting to nearest integer.';
-    target_charge = round(total_charge);
-
-    % Calculate sum of charges
-    sum_charges = 0;
-    if isfield(atom, 'charge')
-        for i = 1:length(atom)
-            sum_charges = sum_charges + atom(i).charge;
-        end
-    end
-
-    output{end+1} = sprintf('Final total charge: %.6f (target was %d)', sum_charges, target_charge);
+% 5e-7 is half a unit in the sixth decimal, so this warning appears exactly
+% when the total printed above is not a whole number. A tighter threshold
+% warns about totals that print as integers, a looser one stays silent about
+% totals that visibly are not. Nothing is adjusted here, stats_atom only
+% reports what the charges already are.
+if abs(round(total_charge) - total_charge) > 5e-7
+    output{end+1} = sprintf('Warning: Non-integer total charge, %+.6f away from %d.', ...
+        total_charge - round(total_charge), round(total_charge));
 end
 
 output{end+1} = '';
