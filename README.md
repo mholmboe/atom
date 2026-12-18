@@ -172,6 +172,9 @@ write_atom_itp(atom, Box_dim, filename, 1.2, 1.2, 'minff', 'spce'); % GROMACS to
 write_atom_psf(atom, Box_dim, filename, 1.2, 1.2, 'clayff'); % Note: only bonds and angles
 write_atom_lmp(atom, Box_dim, filename); % Note: see inside function how bond/angle types are handled
 ```
+
+`gmx grompp` will note that a number of atoms in a mineral topology "are not bound by a potential or constraint". This is expected and can be ignored: the check counts only two-atom interactions, so the O-M-O and M-O-H angles that hold the metals and the bridging oxygens are not counted. It is a note rather than a warning and needs no `-maxwarn`. See the [MINFF README](https://github.com/mholmboe/minff#the-grompp-note-about-atoms-not-bound-by-a-potential).
+
 ---
 
 ### Adding Water:
