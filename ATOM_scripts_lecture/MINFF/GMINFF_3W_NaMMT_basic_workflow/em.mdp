@@ -1,31 +1,26 @@
-define                   = -DOPC3 -DMINFF_k500 -DOPC3_IOD_LM -DFLEXIBLE -DPOSRES_noH
-; RUN CONTROL PARAMETERS
-integrator               = steep
-dt                       = 0.001
-nsteps                   = 10000
-comm-mode                = Linear
-comm-grps                = MMT_1 MMT_2 Water_and_ions
-nstcomm                  = 100
-emtol                    = 1000.0
-emstep                   = 0.01
-nstxout-compressed       = 100
-cutoff-scheme            = Verlet
-nstlist                  = 20
-ns_type                  = grid
-rlist                    = 1.2
-coulombtype              = PME
-vdw-type                 = Cut-off
-rcoulomb                 = 1.2
-rvdw                     = 1.2
-fourierspacing           = 0.12
-pme-order                = 4
-ewald-rtol               = 1e-05
-constraints              = none
-constraint_algorithm     = lincs
-lincs_order              = 4
-lincs_iter               = 1
-DispCorr                 = No
-pbc                      = xyz
-periodic-molecules       = yes
-refcoord-scaling         = No
+; Parameters describing what to do, when to stop and what to save
+define		= -DOPC3 -DMINFF_k500 -DOPC3_IOD_LM -DFLEXIBLE -DPOSRES
+integrator	= steep		; Algorithm (steep = steepest descent minimization)
+emtol		= 500.0  	; Stop minimization when the maximum force < 1000.0 kJ/mol/nm
+emstep      = 0.01      ; Energy step size
+nstxout		= 100	; save coordinates every 0 ps
+nsteps		= 1000 	; Maximum number of (minimization) steps to perform
+
+; Bond parameters
+constraint_algorithm = lincs	; holonomic constraints 
+constraints		= none  	; none
+lincs_iter		= 1			; accuracy of LINCS
+lincs_order	    = 4			; also related to accuracy
+
+; Neighborsearching
+cutoff-scheme        = Verlet
+
+; Parameters describing how to find the neighbors of each atom and how to calculate the interactions
+nstlist		= 20 		    ; Frequency to update the neighbor list and long range forces
+rlist		= 1.0		    ; Cut-off for making neighbor list (short range forces)
+coulombtype	= PME		    ; Treatment of long range electrostatic interactions
+rcoulomb	= 1		        ; Short-range electrostatic cut-off
+rvdw		= 1		        ; Short-range Van der Waals cut-off
+pbc		    = xyz 		    ; Periodic Boundary Conditions
+periodic-molecules = yes    ; Periodic molecules in da house!
 	 

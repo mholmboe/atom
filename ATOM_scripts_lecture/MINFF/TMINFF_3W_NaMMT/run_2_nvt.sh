@@ -48,15 +48,14 @@ fi
 
 ### Create em.mdp file ########################################
 cat << EOF >| "$sim".mdp
-title		    = $type equilibration 
-define		    = -D$watermodel -D$forcefield -D$mineral -D$ions -DFLEXIBLE -DPOSRES_noH ;
+define		    = -D$watermodel -D$forcefield -D$mineral -D$ions -DFLEXIBLE -DPOSRES ;
 ; Run parameters
 integrator		= md		; stochastic integrator
 nsteps			= $nsteps	; run these many steps
 dt	        	= 0.0001		; timestep, 1 fs
 comm-mode       = Linear	; Linear COM mass control every 10 steps
 comm-grps       = $commgrps; Groups to apply COM control to 
-nstcomm     	= 10        ; Restrain COM every ... step
+nstcomm     	= 100       ; Restrain COM every ... step
 ; Output control
 nstxout     	= 0         ; save coordinates (high precision) every 0 timestep
 nstvout			= 0		    ; save velocities every 0 timestep
@@ -74,7 +73,6 @@ constraints		= none  	; none
 ;lincs_order		= 4			; also related to accuracy
 
 ; Neighborsearching
-ns_type			= grid		; search neighboring grid cells
 nstlist			= 20		; 10 fs
 rlist			= 1.0		; short-range neighborlist cutoff (in nm)
 cutoff-scheme        = Verlet

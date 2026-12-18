@@ -49,7 +49,7 @@ fi
 ### Create em.mdp file ########################################
 cat << EOF >| "$sim".mdp
 title		    = $type equilibration 
-define		    = -DFLEXIBLE -D$watermodel -DPOSRES_noH ;
+define		    = -DFLEXIBLE -D$watermodel -DPOSRES ;
 ; Run parameters
 integrator		= md		; stochastic integrator
 nsteps			= $nsteps	; run these many steps
@@ -74,7 +74,6 @@ constraints		= none  	; none
 ;lincs_order		= 4			; also related to accuracy
 
 ; Neighborsearching
-ns_type			= grid		; search neighboring grid cells
 nstlist			= 20		; 10 fs
 rlist			= 1.0		; short-range neighborlist cutoff (in nm)
 cutoff-scheme        = Verlet

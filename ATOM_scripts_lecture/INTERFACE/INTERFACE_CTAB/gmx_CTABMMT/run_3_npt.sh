@@ -69,7 +69,6 @@ lincs_iter		= 1			; accuracy of LINCS
 lincs_order	= 4			; also related to accuracy
 
 ; Neighborsearching
-ns_type			= grid		; search neighboring grid cells
 nstlist			= 20		; 20 fs
 rlist			= 1.2		; short-range neighborlist cutoff (in nm)
 cutoff-scheme        = Verlet

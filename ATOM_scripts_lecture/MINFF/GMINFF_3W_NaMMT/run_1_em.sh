@@ -44,15 +44,12 @@ fi
 ### Create em.mdp file ########################################
 cat << EOF >| "$sim".mdp
 ; Parameters describing what to do, when to stop and what to save
-define		= -D$watermodel -D$forcefield -D$ions -DFLEXIBLE -DPOSRES_noH
+define		= -D$watermodel -D$forcefield -D$ions -DFLEXIBLE -DPOSRES
 integrator	= steep		; Algorithm (steep = steepest descent minimization)
 emtol		= 500.0  	; Stop minimization when the maximum force < 1000.0 kJ/mol/nm
 emstep      = 0.01      ; Energy step size
 nstxout		= $framerate	; save coordinates every 0 ps
 nsteps		= $nsteps 	; Maximum number of (minimization) steps to perform
-
-;freezegrps  = MMT
-;freezedim   = Y Y Y
 
 ; Bond parameters
 constraint_algorithm = lincs	; holonomic constraints 
@@ -64,8 +61,7 @@ lincs_order	    = 4			; also related to accuracy
 cutoff-scheme        = Verlet
 
 ; Parameters describing how to find the neighbors of each atom and how to calculate the interactions
-nstlist		= 1 		    ; Frequency to update the neighbor list and long range forces
-ns_type		= grid		    ; Method to determine neighbor list (simple, grid)
+nstlist		= 20 		    ; Frequency to update the neighbor list and long range forces
 rlist		= 1.0		    ; Cut-off for making neighbor list (short range forces)
 coulombtype	= PME		    ; Treatment of long range electrostatic interactions
 rcoulomb	= 1		        ; Short-range electrostatic cut-off

@@ -1,4 +1,4 @@
-define                   = -DSPCE -DFLEXIBLE -DPOSRES_noH
+define                   = -DSPCE -DFLEXIBLE -DPOSRES
 ; RUN CONTROL PARAMETERS
 integrator               = steep
 dt                       = 0.001
@@ -11,7 +11,6 @@ emstep                   = 0.01
 nstxout-compressed       = 100
 cutoff-scheme            = Verlet
 nstlist                  = 20
-ns_type                  = grid
 rlist                    = 1.0
 coulombtype              = PME
 vdw-type                 = Cut-off

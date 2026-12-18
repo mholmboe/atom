@@ -65,7 +65,6 @@ cutoff-scheme        = Verlet
 
 ; Parameters describing how to find the neighbors of each atom and how to calculate the interactions
 nstlist		= 1 		    ; Frequency to update the neighbor list and long range forces
-ns_type		= grid		    ; Method to determine neighbor list (simple, grid)
 rlist		= 0.9		    ; Cut-off for making neighbor list (short range forces)
 coulombtype	= PME		    ; Treatment of long range electrostatic interactions
 rcoulomb	= 0.9		        ; Short-range electrostatic cut-off

@@ -8,7 +8,7 @@ format long;
 filename_out='preem.gro'; % Total system
 d001=18.9*1.1;    % 12.4 15.6 18.9 21.8 24.8 for 1W   2W   3W   4W   5W
 nlayers=2;
-Full_Box_dim=[30.9600   35.8633  nlayers*d001];
+Full_Box_dim=[30.9600   35.8640  nlayers*d001];
 nSOL=360;%UCinX*UCinY*5*3; % 5 water molecules per unit cell and monolayer per MMT layer is reasonable 
 Cation='Na';nCation=16;
 System=[];

@@ -8,7 +8,7 @@ format long;
 filename_out='preem.gro'; % Total system
 d001=18.9*1.1;    % 12.4 15.6 18.9 21.8 24.8 for 1W   2W   3W   4W   5W
 nlayers=2;
-Full_Box_dim=[30.9600   35.8633  nlayers*d001];
+Full_Box_dim=[30.9600   35.8640  nlayers*d001];
 nSOL=360;%UCinX*UCinY*5*3; % 5 water molecules per unit cell and monolayer per MMT layer is reasonable 
 Cation='Na';nCation=16;
 System=[];
@@ -35,8 +35,8 @@ Ion2 = create_atom(Cation,Cation,[0 0 Full_Box_dim(3)/2 Full_Box_dim(1) Full_Box
 %% Solvate the system
 System = wrap_atom(System,Full_Box_dim); % Wrap all solute atoms into the box before adding water
 %% atom = solvate_atom([1x3 or 1x6 Box vector],waterdensity,rmin,number of water or just 'max',solute_atom);
-SOL1 = solvate_atom([0 0 0 Full_Box_dim(1) Full_Box_dim(2) d001],1.1,2,nSOL,System); System = update_atom({System SOL1});
-SOL2 = solvate_atom([0 0 d001 Full_Box_dim(1) Full_Box_dim(2) Full_Box_dim(3)],1.1,2,nSOL,System); System = update_atom({System SOL2});
+SOL1 = solvate_atom([0 0 0 Full_Box_dim(1) Full_Box_dim(2) d001],1.0,1.9,nSOL,System); System = update_atom({System SOL1});
+SOL2 = solvate_atom([0 0 d001 Full_Box_dim(1) Full_Box_dim(2) Full_Box_dim(3)],1.0,1.9,nSOL,System); System = update_atom({System SOL2});
 % vmd(System,Full_Box_dim);
 
 %% Put all atom structs together
@@ -48,10 +48,12 @@ System = charge_atom(System,Box_dim,'clayff','spc/e');
 %% Write the system to a .gro structure file
 write_atom_gro(System,Full_Box_dim,filename_out);
 
+write_atom_lmp(System,Full_Box_dim,filename_out,1.25,1.25,'clayff','spce')
+
 %% Plot the final structure with plot_atom() or show_atom() or vmd()
-plot_atom(System,Full_Box_dim,.1)
-% show_atom(System,Full_Box_dim)
-% vmd(System,Full_Box_dim) % Use VMD to plot the simulation box
+% show_atom(System,Full_Box_dim,.1)
+% plot_atom(System,Full_Box_dim)
+vmd(System,Full_Box_dim) % Use VMD to plot the simulation box
 
 % write_atom_all(System,Full_Box_dim,'system',1.25,2.25,'clayff','spc/e');
 

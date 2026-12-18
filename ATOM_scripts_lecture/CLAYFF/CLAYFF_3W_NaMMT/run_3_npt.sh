@@ -47,7 +47,6 @@ fi
 
 ### Create em.mdp file ########################################
 cat << EOF >| "$sim".mdp
-title		    = $type equilibration 
 define      	= -D$watermodel 
 ; Run parameters
 integrator		= md		; leap-frog integrator
@@ -72,7 +71,6 @@ constraints		= none  	; none
 ;lincs_order	= 4			; also related to accuracy
 
 ; Neighborsearching
-ns_type			= grid		; search neighboring grid cells
 nstlist			= 20		; 20 fs
 rlist			= 1.0		; short-range neighborlist cutoff (in nm)
 cutoff-scheme        = Verlet

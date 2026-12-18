@@ -8,7 +8,7 @@ format long;
 filename_out='preem.gro'; % Total system
 d001=18.9*1.1;    % 12.4 15.6 18.9 21.8 24.8 for 1W   2W   3W   4W   5W
 nlayers=2;
-Full_Box_dim=[30.9600   35.8633  nlayers*d001];
+Full_Box_dim=[30.9600   35.8640  nlayers*d001];
 nSOL=360;%UCinX*UCinY*5*3; % 5 water molecules per unit cell and monolayer per MMT layer is reasonable 
 Cation='Na';nCation=16;
 System=[];
@@ -16,8 +16,8 @@ System=[];
 
 %% Add mineral lattices
 %% atom = import_atom(filename,translation_vector,Full_Box_dim)
-MMT1 = import_atom('MMT_clayff_1.gro',[0 0 0],Full_Box_dim); System = update_atom({System MMT1});
-MMT2 = import_atom('MMT_clayff_2.gro',[5.2/3 9/3 d001],Full_Box_dim); System = update_atom({System MMT2});
+MMT1 = import_atom('MMT_minff_1.gro',[0 0 0],Full_Box_dim); System = update_atom({System MMT1});
+MMT2 = import_atom('MMT_minff_2.gro',[5.2/3 9/3 d001],Full_Box_dim); System = update_atom({System MMT2});
 % vmd(System,Full_Box_dim)
 
 %% Add ions using the copy_atom function
@@ -43,17 +43,16 @@ SOL2 = solvate_atom([0 0 d001 Full_Box_dim(1) Full_Box_dim(2) Full_Box_dim(3)],1
 % System = translate_atom(System,[0 0 d001/2],'all'); % Do we want to translate the system
 % System = center_atom(System,Full_Box_dim,{'MMT'},'z'); % Do we want to center the system
 System = wrap_atom(System,Full_Box_dim); % Do we want to wrap atoms into cell
-System = charge_atom(System,Box_dim,'clayff','spc/e');
 
 %% Write the system to a .gro structure file
 write_atom_gro(System,Full_Box_dim,filename_out);
 
 %% Plot the final structure with plot_atom() or show_atom() or vmd()
-plot_atom(System,Full_Box_dim,.1)
+show_atom(System,Full_Box_dim,'ballnstick',1)
 % show_atom(System,Full_Box_dim)
 % vmd(System,Full_Box_dim) % Use VMD to plot the simulation box
 
-% write_atom_all(System,Full_Box_dim,'system',1.25,2.25,'clayff','spc/e');
+% write_atom_all(System,Full_Box_dim,'system',1.25,2.25,'minff','spc/e');
 
 
 

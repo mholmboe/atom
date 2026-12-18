@@ -42,7 +42,7 @@ fi
 ### Create em.mdp file ########################################
 cat << EOF >| "$sim".mdp
 ; Parameters describing what to do, when to stop and what to save
-define		= -DFLEXIBLE -D$watermodel -DPOSRES_noH ; Use felxible SPC/E during miniposition restrain the protein
+define		= -DFLEXIBLE -D$watermodel -DPOSRES ; Use felxible SPC/E during miniposition restrain the protein
 integrator	= steep		; Algorithm (steep = steepest descent minimization)
 emtol		= 500.0  	; Stop minimization when the maximum force < 1000.0 kJ/mol/nm
 emstep      = 0.01      ; Energy step size
@@ -63,7 +63,6 @@ cutoff-scheme        = Verlet
 
 ; Parameters describing how to find the neighbors of each atom and how to calculate the interactions
 nstlist		= 1 		    ; Frequency to update the neighbor list and long range forces
-ns_type		= grid		    ; Method to determine neighbor list (simple, grid)
 rlist		= 1.0		    ; Cut-off for making neighbor list (short range forces)
 coulombtype	= PME		    ; Treatment of long range electrostatic interactions
 rcoulomb	= 1		        ; Short-range electrostatic cut-off

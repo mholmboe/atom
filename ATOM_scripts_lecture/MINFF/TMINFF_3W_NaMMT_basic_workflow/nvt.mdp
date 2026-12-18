@@ -1,4 +1,4 @@
-define		    = -DOPC3 -DMINFF_k500 -DMontmorillonite -DOPC3_IOD_LM -DFLEXIBLE -DPOSRES_noH ;
+define		    = -DOPC3 -DMINFF_k500 -DMontmorillonite -DOPC3_IOD_LM -DFLEXIBLE -DPOSRES ;
 ; Run parameters
 integrator		= md		; leap-frog integrator
 nsteps			= 20000	    ; run these many steps
@@ -22,7 +22,6 @@ lincs_iter		= 1			; accuracy of LINCS
 lincs_order	    = 4			; also related to accuracy
 
 ; Neighborsearching
-ns_type			= grid		; search neighboring grid cells
 nstlist			= 20		; 20 fs
 rlist			= 1.2		; short-range neighborlist cutoff (in nm)
 cutoff-scheme        = Verlet
