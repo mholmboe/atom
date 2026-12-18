@@ -8,9 +8,11 @@ format long;
 filename_out='preem.gro'; % Total system
 d001=18.9*1.1;    % 12.4 15.6 18.9 21.8 24.8 for 1W   2W   3W   4W   5W
 nlayers=2;
-Full_Box_dim=[30.9600   35.8633  nlayers*d001];
+Full_Box_dim=[30.9600   35.8640  nlayers*d001];
 nSOL=360;%UCinX*UCinY*5*3; % 5 water molecules per unit cell and monolayer per MMT layer is reasonable 
-Cation='Na';nCation=16;
+Cation='Na';nCation=16; % Cation is the resname, i.e. the [ moleculetype ] name in min.ff/ions.itp
+CationType='Na+'; % The atom name and atomtype, spelled as min.ff/ions.itp spells it. Gromacs warns
+% about every ion whose atom name in the .gro differs from the one in the ion topology.
 System=[];
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -28,8 +30,8 @@ MMT2 = import_atom('MMT_minff_2.gro',[5.2/3 9/3 d001],Full_Box_dim); System = up
 
 %% Add ions randomly wherever there is space (this function is similar to solvate_atom())
 %% atom = create_atom(type,resname,limits,scale,maxion,in_atom)
-Ion1 = create_atom(Cation,Cation,[0 0 0 Full_Box_dim(1) Full_Box_dim(2) Full_Box_dim(3)/2],nCation,3.5,System); System = update_atom({System Ion1});
-Ion2 = create_atom(Cation,Cation,[0 0 Full_Box_dim(3)/2 Full_Box_dim(1) Full_Box_dim(2) Full_Box_dim(3)],nCation,3.5,System); System = update_atom({System Ion2});
+Ion1 = create_atom(CationType,Cation,[0 0 0 Full_Box_dim(1) Full_Box_dim(2) Full_Box_dim(3)/2],nCation,3.5,System); System = update_atom({System Ion1});
+Ion2 = create_atom(CationType,Cation,[0 0 Full_Box_dim(3)/2 Full_Box_dim(1) Full_Box_dim(2) Full_Box_dim(3)],nCation,3.5,System); System = update_atom({System Ion2});
 %vmd(System,Full_Box_dim);
 
 %% Solvate the system
