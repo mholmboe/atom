@@ -12,7 +12,7 @@
 %% Examples
 % # [atom,Box_dim] = import_atom('molecule.gro') %
 % # [atom,Box_dim] = import_atom('molecule.pdb',[10 5 2]) % Translates the atom struct by a [x y z] Ångströms
-% # [atom,Box_dim] = import_atom('molecule.gro',[10 5 0],[35.24 24.23write 52.23]) % Translates the atom struct by a [x y z] Ångströms and sets new Box_dim
+% # [atom,Box_dim] = import_atom('molecule.gro',[10 5 0],[35.24 24.23 52.23]) % Translates the atom struct by a [x y z] Ångströms and sets new Box_dim
 
 %% See also
 % # <Box_dim2Cell.html Box_dim2Cell>
